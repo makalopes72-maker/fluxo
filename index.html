@@ -4,6 +4,7 @@
  FLUXO · CHANGELOG (mais recente primeiro)
  Ao subir no GitHub: use a linha da versão como mensagem do commit.
 ═══════════════════════════════════════════════════════════════════
+ v19.34 · Lançamentos futuros: o ano seguinte é relido da planilha em toda abertura (antes, se já estivesse no cache do aparelho não era atualizado e linhas apagadas na planilha continuavam aparecendo como duplicadas)
  v19.33 · Lançamentos futuros: o app agora carrega também o ano seguinte (ex.: 2027) em segundo plano; antes só carregava ano atual e anteriores, então parcelas/recorrências futuras não apareciam
  v19.32 · Palavras-chave: fonte única na planilha (aba PalavrasChave) com mescla por união — não há mais gravação às cegas na abertura do app; sincroniza ao abrir e ao salvar; exclusões valem em todos os aparelhos (lápide)
  v19.31 · TODAS as gravações via POST (fim dos lançamentos duplicados por reenvio de GET em rede oscilante); base re-identificada com IDs 100% únicos
@@ -49,11 +50,11 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
   html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--font);font-family:var(--font-body);}
 
-  #splash{position:fixed;inset:0;background:linear-gradient(140deg,#134e4a,#fecdd3);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;gap:8px;animation:fadeIn .5s ease;}
+  #splash{position:fixed;inset:0;background:linear-gradient(140deg,#4c1d95,#fef08a);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;gap:8px;animation:fadeIn .5s ease;}
   #splash .splash-logo{color:#EFF6FF !important;}
   #splash .splash-sub{color:rgba(239,246,255,.65) !important;}
   #splash .splash-version{color:rgba(239,246,255,.35) !important;}
-  #splash .splash-btn{background:#EFF6FF !important;color:#134e4a !important;font-weight:700;}
+  #splash .splash-btn{background:#EFF6FF !important;color:#4c1d95 !important;font-weight:700;}
   #splash .user-btn:not(.splash-btn){background:rgba(233,213,255,.15) !important;color:#EFF6FF !important;}
   #splash h1{font-family:var(--font-display);font-size:3rem;letter-spacing:-1px;color:var(--font);}
   #splash p{color:var(--muted);font-size:.9rem;margin-bottom:32px;}
@@ -2149,7 +2150,7 @@
 <div id="toast"></div>
 
 <script>
-const APP_VERSION='19.33';
+const APP_VERSION='19.34';
 const SHEET_ID='1Ljqu3PhKmaWfUbU9YcJKHkUv1edSQFZMwi6cWLv-7E8';
 const API_KEY='AIzaSyDwqjmHDdItqNUbo8ZRfxn67RQwlAXP6RA';
 const SHEET_NAME='Transações';
@@ -12712,8 +12713,7 @@ async function waBgLoadPrevYears(){
   // v19.33: ano seguinte (lançamentos futuros/parcelas). Antes nunca era lido.
   try{
     const ny=curYear+1;
-    const haveN=allData.some(t=>{const d=parseDate(t.date);return d&&d.getFullYear()===ny;});
-    if(!haveN){
+    {
       const orig=syncYears.slice();
       window._bgYearLoad=true;
       syncYears=[ny];
